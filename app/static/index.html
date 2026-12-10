@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef4fc">
+<title>今日待办</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- 登录 / 注册 -->
+  <section id="authView" class="view auth-view" hidden>
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12.5 9 17.5 20 6.5"/>
+        </svg>
+      </div>
+      <h1>今日待办</h1>
+      <p class="brand-sub">把今天要做的事，一件件划掉。</p>
+    </div>
+
+    <div class="card auth-card">
+      <label class="field">
+        <span class="field-label">账号</span>
+        <input id="usernameInput" type="text" autocomplete="username" maxlength="20" placeholder="3–20 位字母、数字或下划线">
+      </label>
+      <p id="usernameError" class="field-error" hidden></p>
+
+      <label class="field">
+        <span class="field-label">密码</span>
+        <input id="passwordInput" type="password" autocomplete="current-password" maxlength="64" placeholder="至少 6 位">
+      </label>
+      <p id="passwordError" class="field-error" hidden></p>
+
+      <button id="loginBtn" class="btn btn-primary" type="button">登录</button>
+
+      <p class="hint">
+        <span id="switchHintText">还没有账号？</span><button id="switchModeBtn" class="link-inline" type="button">立即注册</button>
+      </p>
+
+      <div id="authError" class="banner banner-error" hidden></div>
+    </div>
+
+    <p class="foot-note">密码经加盐哈希后存储，换设备登录也能看到自己的清单。</p>
+  </section>
+
+  <!-- 待办清单 -->
+  <section id="todoView" class="view todo-view" hidden>
+    <header class="topbar">
+      <div class="topbar-text">
+        <p id="todayLabel" class="eyebrow">今天</p>
+        <h1>今日待办</h1>
+      </div>
+      <button id="userBtn" class="avatar" type="button" aria-label="账号信息">我</button>
+    </header>
+
+    <div class="card summary">
+      <div class="summary-head">
+        <p class="summary-title">还有 <strong id="remainingCount">0</strong> 项要做</p>
+        <p id="doneSummary" class="summary-sub">开始安排今天</p>
+      </div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+    </div>
+
+    <form id="addForm" class="add-row" autocomplete="off">
+      <input id="taskInput" type="text" maxlength="200" placeholder="今天要做点什么？" aria-label="新任务内容">
+      <button id="addBtn" class="btn-add" type="submit" aria-label="添加任务">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+      </button>
+    </form>
+
+    <ul id="taskList" class="task-list"></ul>
+
+    <div id="emptyState" class="empty" hidden>
+      <div class="empty-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="4" width="16" height="16" rx="4"/>
+          <path d="M8.5 12.5 11 15l4.5-5"/>
+        </svg>
+      </div>
+      <p class="empty-title">今天还没有安排</p>
+      <p class="empty-sub">在上面的输入框里写下第一件要做的事吧。</p>
+    </div>
+
+    <div id="listError" class="banner banner-error" hidden></div>
+
+    <footer class="foot-bar">
+      <div class="who">
+        <span id="userName" class="who-name">已登录</span>
+        <span id="userMeta" class="who-meta"></span>
+      </div>
+      <button id="logoutBtn" class="btn-link" type="button">退出登录</button>
+    </footer>
+  </section>
+
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

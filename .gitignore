@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+.env
+.pytest_cache/
+
+# 运行时数据目录：SQLite 库和自动生成的 JWT 密钥都在这里，
+# 属于本机状态，不进版本库、不打包发布。
+data/

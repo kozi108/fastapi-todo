@@ -1,0 +1,4 @@
+# 开发/测试依赖：跑 pytest 需要，发布环境不需要装
+-r requirements.txt
+pytest>=8.0,<10.0
+httpx>=0.27,<1.0
